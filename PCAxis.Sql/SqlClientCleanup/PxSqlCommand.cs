@@ -78,6 +78,10 @@ namespace PCAxis.Sql.SqlClientCleanup
             {
                 myDbVendor = new MyDbVendorIsSql(connectionString);
             }
+            else if (lDataProvider.Equals("POSTGRES"))
+            {
+                myDbVendor = new MyDbVendorIsPostgres(connectionString);
+            }
             /*else if (lDataProvider.Equals("OLEDB")) {
                 myDbVendor = new MyDbVendorIsOledb(connectionString);
             } else if (lDataProvider.Equals("ODBC")) {
@@ -87,7 +91,7 @@ namespace PCAxis.Sql.SqlClientCleanup
             else
             {
                 // lDataProvider.Equals("SQLCE") could not find namespace
-                throw new PxsException(39, "\"OleDb\",\"Oracle\",\"Sql\", \"Odbc\"", dataProvider);
+                throw new PxsException(39, "\"OleDb\",\"Oracle\",\"Sql\", \"Postgres\", \"Odbc\"", dataProvider);
 
             }
 
@@ -164,7 +168,7 @@ namespace PCAxis.Sql.SqlClientCleanup
             stopWatch.Start();
 #endif
 
-            DataSet pxDataSet = new DataSet();
+            DataSet pxDataSet = myDbVendor.GetDataSet();
             try
             {
                 using (DbDataAdapter pxDataAdapter = myDbVendor.GetDbDataAdapter(selectString))

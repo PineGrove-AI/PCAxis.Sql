@@ -83,6 +83,7 @@
 					<xs:enumeration value="OleDb"/>
 					<xs:enumeration value="Oracle"/>
 					<xs:enumeration value="Sql"/>
+					<xs:enumeration value="Postgres"/>
 					<xs:enumeration value="Odbc"/>
 					<xs:enumeration value="SqlCe"/>
 				</xs:restriction>
@@ -96,6 +97,7 @@
 				<xs:restriction base="xs:string">
 					<xs:enumeration value="MSSQLSERVER"/>
 					<xs:enumeration value="ORACLE"/>
+					<xs:enumeration value="POSTGRESQL"/>
 					<xs:enumeration value="SYBASE"/>
 					<xs:enumeration value="MYSQL"/>
 				</xs:restriction>

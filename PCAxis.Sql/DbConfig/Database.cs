@@ -776,6 +776,9 @@ namespace PCAxis.Sql.DbConfig {
         Odbc,
         
         /// <remarks/>
+        Postgres,
+        
+        /// <remarks/>
         SqlCe,
     }
     
@@ -796,6 +799,9 @@ namespace PCAxis.Sql.DbConfig {
         
         /// <remarks/>
         MYSQL,
+        
+        /// <remarks/>
+        POSTGRESQL,
     }
     
     /// <remarks/>

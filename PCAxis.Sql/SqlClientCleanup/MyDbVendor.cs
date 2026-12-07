@@ -54,6 +54,11 @@ namespace PCAxis.Sql.SqlClientCleanup
 
         internal abstract DbParameter GetEmptyDbParameter();
 
+        internal virtual DataSet GetDataSet()
+        {
+            return new DataSet();
+        }
+
         internal abstract DbConnection CreateDbConnection();
 
         /// <summary>

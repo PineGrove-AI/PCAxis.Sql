@@ -79,6 +79,10 @@ namespace PCAxis.Sql.DbClient
             {
                 myDbVendor = new MyDbVendorIsSql(connectionString);
             }
+            else if (lDataProvider.Equals("POSTGRES"))
+            {
+                myDbVendor = new MyDbVendorIsPostgres(connectionString);
+            }
             /*
             else if (lDataProvider.Equals("OLEDB")) {
                 myDbVendor = new MyDbVendorIsOledb(connectionString);
@@ -89,7 +93,7 @@ namespace PCAxis.Sql.DbClient
             else
             {
                 // lDataProvider.Equals("SQLCE") could not find namespace
-                throw new PxsException(39, "\"OleDb\",\"Oracle\",\"Sql\", \"Odbc\"", dataProvider);
+                throw new PxsException(39, "\"OleDb\",\"Oracle\",\"Sql\", \"Postgres\", \"Odbc\"", dataProvider);
 
             }
 
@@ -217,9 +221,8 @@ namespace PCAxis.Sql.DbClient
         public DbParameter GetDateParameter(string parameterName, DateTime parameterValue)
         {
             DbParameter myOut = myDbVendor.GetEmptyDbParameter();
-            myOut.DbType = DbType.DateTime;
             myOut.ParameterName = parameterName;
-            myOut.Value = parameterValue;
+            myDbVendor.SetDateValue(myOut, parameterValue);
             return myOut;
         }
 

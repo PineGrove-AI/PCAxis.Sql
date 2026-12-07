@@ -60,6 +60,15 @@ namespace PCAxis.Sql.DbClient
 
         internal abstract DbParameter GetEmptyDbParameter();
 
+        /// <summary>
+        /// Sets the type and value of a date parameter
+        /// </summary>
+        internal virtual void SetDateValue(DbParameter parameter, DateTime value)
+        {
+            parameter.DbType = DbType.DateTime;
+            parameter.Value = value;
+        }
+
 
 
         /// <summary>

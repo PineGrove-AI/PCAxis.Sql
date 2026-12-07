@@ -5,6 +5,8 @@ using System.Text;// For Oracle-connections.
 
 using Microsoft.Data.SqlClient;
 
+using Npgsql;
+
 using Oracle.ManagedDataAccess.Client;
 
 namespace PCAxis.Sql.DbConfig
@@ -294,6 +296,10 @@ namespace PCAxis.Sql.DbConfig
             {
                 myOut = new SqlParameter();
             }
+            else if (lDataProvider.Equals("POSTGRES"))
+            {
+                myOut = new NpgsqlParameter();
+            }
             /*
             else if (lDataProvider.Equals("OLEDB"))
             {
@@ -306,7 +312,7 @@ namespace PCAxis.Sql.DbConfig
             */
             else
             {
-                throw new Exceptions.ConfigException(dataProvider + " should be one of  \"OleDb\",\"Oracle\",\"Sql\", \"Odbc\"");
+                throw new Exceptions.ConfigException(dataProvider + " should be one of  \"OleDb\",\"Oracle\",\"Sql\", \"Postgres\", \"Odbc\"");
             }
 
             return myOut;
@@ -330,13 +336,17 @@ namespace PCAxis.Sql.DbConfig
             {
                 myOut = "@a" + propertyName;
             }
+            else if (lDataProvider.Equals("POSTGRES"))
+            {
+                myOut = "@a" + propertyName;
+            }
             else if (lDataProvider.Equals("OLEDB") || (lDataProvider.Equals("ODBC")))
             {
                 myOut = "?";
             }
             else
             {
-                throw new Exceptions.ConfigException(dataProvider + " should be one of  \"OleDb\",\"Oracle\",\"Sql\", \"Odbc\"");
+                throw new Exceptions.ConfigException(dataProvider + " should be one of  \"OleDb\",\"Oracle\",\"Sql\", \"Postgres\", \"Odbc\"");
             }
 
             return myOut;
