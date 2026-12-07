@@ -614,7 +614,7 @@ namespace PCAxis.Sql.DbClient
 
             sqlString += " TABLE " + tempTableId;
 
-            sqlString += "(A" + VariableName + " VARCHAR(20), Group" + VariableNumber + " VARCHAR(20), GroupNr" + VariableNumber + " INTEGER";
+            sqlString += "(A" + VariableName + " VARCHAR(400), Group" + VariableNumber + " VARCHAR(400), GroupNr" + VariableNumber + " INTEGER";
 
             if (makeGroupFactorCol)
             {
