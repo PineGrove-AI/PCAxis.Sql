@@ -1,0 +1,55 @@
+# Our package of PCAxis.Sql, for PineGrove-AI/PxWebApi's pinegrove branch, until upstream has released
+# these changes on NuGet.org. A tag v<version> on this branch, where the version is a prerelease such as
+# 1.9.0-postgres.3, builds the package at that version and attaches it to a GitHub release, which anyone
+# can download. PxWebApi's pinegrove/build-packages.sh downloads the version its .csproj names.
+#
+# Only prereleases: a plain version is upstream's. A version is never published twice. The release is
+# made with the workflow's own token, so upstream's nuget.yml doesn't run for it.
+
+name: PineGrove package
+
+on:
+  push:
+    tags:
+      - "v*-*"
+
+permissions: {}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check the tag
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+-[0-9A-Za-z][0-9A-Za-z.-]*)$ ]] ||
+            { echo "Not a prerelease version tag: $GITHUB_REF_NAME" >&2; exit 1; }
+          echo "VERSION=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag is on pinegrove
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/pinegrove ||
+            { echo "$GITHUB_REF_NAME isn't on the pinegrove branch" >&2; exit 1; }
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      # The project makes its package when it is built. MinVer would take the version from the tag too.
+      - name: Build the package
+        run: |
+          dotnet build PCAxis.Sql -c Release -p:MinVerVersionOverride="$VERSION" -p:PackageOutputPath="$PWD/out"
+          ls out/PCAxis.Sql."$VERSION".nupkg
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/PCAxis.Sql."$VERSION".nupkg --verify-tag --prerelease \
+            --title "$GITHUB_REF_NAME" \
+            --notes "PCAxis.Sql $VERSION for PineGrove-AI/PxWebApi's pinegrove branch, built from $GITHUB_SHA."
