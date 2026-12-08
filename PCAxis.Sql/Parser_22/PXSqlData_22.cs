@@ -1054,26 +1054,46 @@ namespace PCAxis.Sql.Parser_22
         {
             string myOut = "FROM ";
             StringCollection tmpTabs = mMeta.GetDataTableNames();
+            ICollection<string> columnNames = getDataColumnNames();
 
-            if (tmpTabs.Count == 1)
+            // The database may store a data table's columns under other spellings than the metadata's (PostgreSQL).
+            using (PxSqlCommand sqlCommand = mMeta.MetaQuery.GetPxSqlCommand())
             {
-                myOut += tmpTabs[0];
-            }
-            else
-            {
-                myOut += "(";
-                for (int tabCnt = 0; tabCnt < tmpTabs.Count; tabCnt++)
+                if (tmpTabs.Count == 1)
                 {
-                    if (tabCnt != 0)
-                    {
-                        myOut += " union all ";
-                    }
-                    myOut += "  select * from " + tmpTabs[tabCnt] + "\n";
+                    myOut += sqlCommand.GetDataTableSource(tmpTabs[0], columnNames);
                 }
-                myOut += ")";
+                else
+                {
+                    myOut += "(";
+                    for (int tabCnt = 0; tabCnt < tmpTabs.Count; tabCnt++)
+                    {
+                        if (tabCnt != 0)
+                        {
+                            myOut += " union all ";
+                        }
+                        myOut += "  select * from " + sqlCommand.GetDataTableSource(tmpTabs[tabCnt], columnNames) + " t" + tabCnt + "\n";
+                    }
+                    myOut += ")";
+                }
             }
             myOut += " dt \n";
             return myOut;
+        }
+
+        /// <summary>
+        /// The names the sql uses for the data table's columns: the variables, the contents with their _X columns,
+        /// and the attributes.
+        /// </summary>
+        private ICollection<string> getDataColumnNames()
+        {
+            var names = new List<string>(mMeta.Variables.Keys);
+            foreach (string contCode in contKeys)
+            {
+                names.Add(contCode);
+                names.Add(contCode + "_X");
+            }
+            return names;
         }
 
         /// <summary>

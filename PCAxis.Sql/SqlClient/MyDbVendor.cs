@@ -53,6 +53,14 @@ namespace PCAxis.Sql.DbClient
             return new DataSet();
         }
 
+        /// <summary>
+        /// What to read a data table from in a FROM clause: here the table itself, as the SQL names it.
+        /// </summary>
+        internal virtual string GetDataTableSource(string tableName, ICollection<string> metadataNames)
+        {
+            return tableName;
+        }
+
         internal abstract DbConnectionStringBuilder GetDbConnectionStringBuilder(string connectionString);
         internal abstract DbCommand GetDbCommand(string commandString);
 

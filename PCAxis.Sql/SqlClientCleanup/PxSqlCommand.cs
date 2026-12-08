@@ -476,6 +476,11 @@ namespace PCAxis.Sql.SqlClientCleanup
             return myDbVendor.ConcatString(myStrings);
         }
 
+        public string GetDataTableSource(string tableName, ICollection<string> metadataNames)
+        {
+            return myDbVendor.GetDataTableSource(tableName, metadataNames);
+        }
+
 
         /// <summary>
         /// Makes temp tables when extraction does not use grouping

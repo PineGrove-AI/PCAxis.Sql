@@ -2,6 +2,7 @@ namespace PCAxis.Sql.SqlClientCleanup
 {
 
     using System;
+    using System.Collections.Generic;
     using System.Collections.Specialized;
     using System.Data;
     using System.Data.Common;
@@ -57,6 +58,14 @@ namespace PCAxis.Sql.SqlClientCleanup
         internal virtual DataSet GetDataSet()
         {
             return new DataSet();
+        }
+
+        /// <summary>
+        /// What to read a data table from in a FROM clause: here the table itself, as the SQL names it.
+        /// </summary>
+        internal virtual string GetDataTableSource(string tableName, ICollection<string> metadataNames)
+        {
+            return tableName;
         }
 
         internal abstract DbConnection CreateDbConnection();
