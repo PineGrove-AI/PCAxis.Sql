@@ -59,4 +59,7 @@
       <PackagePath></PackagePath>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PCAxis.Sql.UnitTest" />
+  </ItemGroup>
 </Project>

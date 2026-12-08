@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Globalization;
@@ -27,6 +28,11 @@ namespace PCAxis.Sql.DbClient
             // PostgreSQL folds unquoted column names to lower case, so they are looked up case-insensitively.
             // See ManualTests.OracleCultureBugTest for what goes wrong in some cultures.
             return new DataSet { Locale = CultureInfo.InvariantCulture };
+        }
+
+        internal override string GetDataTableSource(string tableName, ICollection<string> metadataNames)
+        {
+            return PostgresDataTableSource.Get(this.dbconn, tableName, metadataNames);
         }
 
         internal override DbConnectionStringBuilder GetDbConnectionStringBuilder(string connectionString)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Globalization;
@@ -30,6 +31,11 @@ namespace PCAxis.Sql.SqlClientCleanup
         internal override DbConnection CreateDbConnection()
         {
             return new NpgsqlConnection(ConnectionString);
+        }
+
+        internal override string GetDataTableSource(string tableName, ICollection<string> metadataNames)
+        {
+            return PostgresDataTableSource.Get(this.dbconn, tableName, metadataNames);
         }
 
         internal override DbConnectionStringBuilder GetDbConnectionStringBuilder(string connectionString)
